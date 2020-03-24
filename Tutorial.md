@@ -24,7 +24,6 @@ This message correctly points out that the `unreachable!()` statement is actuall
 By design Prusti is conservative, so it will report a verification error *unless* it can prove that the statement is unreachable. For example, in the following program Prusti proves that the condition of the `if` branch is `false`, so no verification error is reported:
 
 ```rust
-extern crate prusti_contracts;
 pub fn main() {
     let a = 5;
     if a <= 0 {
