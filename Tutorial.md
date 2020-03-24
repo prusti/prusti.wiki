@@ -72,17 +72,11 @@ fn max(a: i32, b: i32) -> i32 {
 
 The initial `extern crate prusti_contracts;` is needed by Prusti to typecheck the specifications, and `result` is a keyword for referring to the function's result.
 
-Specifications must be side-effect free and, therefore, they can call
-only pure functions. Pure functions are identified by marking them with
-an attribute `#[pure]`. They can take shared references as arguments,
-but can return only integers and booleans.
+Specifications must be deterministic and side-effect free. Therefore, they can call only deterministic and side-effect free functions, which we call *pure*. Pure functions are identified by the `#[pure]` attribute. They can take shared references as arguments, but currently they can return only integers and booleans.
 
-Specifications are Rust boolean expressions extended with old
-expressions, quantifiers, and pledges.
+Specifications are Rust boolean expressions extended with old expressions, quantifiers, and pledges.
 
-**Old expressions** are used to refer to the value that a memory
-location pointed at by a mutable reference had at the beginning of the
-function:
+**Old expressions** are used to refer to the value that a memory location pointed at by a mutable reference had at the beginning of the function:
 
 ```rust
 extern crate prusti_contracts;
@@ -93,8 +87,7 @@ pub fn inc(x: &mut u32) {
 }
 ```
 
-**Quantifiers** are typically used for describing how a method call
-changes a container such as a vector:
+**Quantifiers** are typically used for describing how a method call changes a container such as a vector:
 
 ```rust
 #[requires="0 <= index && index < self.len()"]
@@ -113,11 +106,9 @@ The supported syntax of quantifiers is:
 forall <bounded variable>: <bounded variable type> :: <filter> ==> <expression>
 ```
 
-However, **pledges** should be used for modelling an assignment to
-vector element because, in Rust, `v[i] = 4` is not a method call
-`v.store(i, 4)` but a reborrow `let tmp = v.get_mut(i); *tmp = 4`. For
-example, a wrapper around Rust `Vec<i32>` could be implemented as
-follows:
+**Pledges** are a construct that can be used to specify the behaviour of functions that reborrow.
+For example, pledges should be used for modelling an assignment to a vector element because, in Rust, `v[i] = 4` is not a method call `v.store(i, 4)` but rather `let tmp = v.get_mut(i); *tmp = 4`, where `get_mut` is a method that reborrows the `v` receiver to return a reference to a particular element. As a full example, a wrapper around Rust `Vec<i32>` could be implemented as follows:
+
 ```rust
 extern crate prusti_contracts;
 
@@ -170,6 +161,4 @@ use `before_expiry(*reference)`.
 the function. This allows providing trusted wrappers over standard
 library functions.
 
-*Note:* the current specification parsing and error localisation
-mechanism is limited and not robust. We are currently writing a new
-version that is based on the procedural macro interface.
+*Note:* the current specification parsing and error localisation mechanism is limited and not robust. We are working on improving it.
