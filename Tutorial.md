@@ -12,9 +12,9 @@ When run on the previous program, Prusti reports a verification error:
 
 ```plain
 error[P0004]: unreachable!(..) statement might be reachable
- --> src/lib.rs:4:5
+ --> src/lib.rs:2:5
   |
-4 |     unreachable!();
+2 |     unreachable!();
   |     ^^^^^^^^^^^^^^^
   |
 ```
