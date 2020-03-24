@@ -1,3 +1,5 @@
+This tutorial presents the basics of Prusti and some of the supported specifications.
+
 # Basic usage
 
 With the default settings, Prusti checks absence of panics. For example, consider the following program which always panics when executed:
