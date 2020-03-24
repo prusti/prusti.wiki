@@ -70,8 +70,7 @@ fn max(a: i32, b: i32) -> i32 {
 }
 ```
 
-The initial `extern crate prusti_contracts;` is needed by Prusti to typecheck the
-specifications, and `result` is a keyword for referring to the function's result.
+The initial `extern crate prusti_contracts;` is needed by Prusti to typecheck the specifications, and `result` is a keyword for referring to the function's result.
 
 Specifications must be side-effect free and, therefore, they can call
 only pure functions. Pure functions are identified by marking them with
