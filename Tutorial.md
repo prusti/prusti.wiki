@@ -21,9 +21,9 @@ error[P0004]: unreachable!(..) statement might be reachable
   |
 ```
 
-This message correctly points out that the `unreachable!()` statement is actually reachable.
+This message correctly points out that the `unreachable!()` statement might actually be reachable.
 
-By design Prusti is conservative, so it will report a verification error *unless* it can prove that the statement is unreachable. For example, in the following program Prusti proves that the condition of the `if` branch is `false`, so no verification error is reported:
+The message says "might" because by design Prusti is conservative, so it reports a verification error *unless* it can prove that the statement is unreachable, like in the following example:
 
 ```rust
 pub fn main() {
@@ -34,6 +34,8 @@ pub fn main() {
 }
 ```
 
+On this program, Prusti proves that the condition of the `if` branch is `false`, so no verification error is reported.
+
 Since Prusti is conservative, if it reports no verification errors then it means that the program is provably correct with regard to the checked properties.
 
 # Overflow checks
@@ -43,7 +45,7 @@ There are two ways to enable overflow checks in Prusti, depending on how you use
 * If you use Prusti from the IDE, create a file named `Prusti.toml` containing `CHECK_BINARY_OPERATIONS=true` in the same folder of the program that you want to verify.
 * If you run Prusti from the command line, place the `Prusti.toml` in the folder from which you run Prusti, or set the `PRUSTI_CHECK_BINARY_OPERATIONS=true` environment variable.
 
-By default, overflow checks are disabled and Prusti models each integer type as an unbounded integer. When overflow checks are enabled, however, Prusti models integers as bounded values, whose range depends on the type of the integer. Values of `u32` types, for example, are thus known to be between `0` and `2^32 - 1`.
+By default, overflow checks are disabled and Prusti models each integer type as an unbounded integer. When overflow checks are enabled, instead, Prusti models integers as bounded values with a range that depends on the type of the integer. Values of `u32` types, for example, would be modeled to be between `0` and `2^32 - 1`.
 
 # Specifications
 
