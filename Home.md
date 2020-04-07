@@ -7,4 +7,4 @@ To try Prusti from the command line, we provide the following precompiled binari
 * [Prusti for Windows](http://viper.ethz.ch/downloads/PrustiToolsWin.zip)
 * [Prusti for macOS](http://viper.ethz.ch/downloads/PrustiToolsMac.zip)
 
-To run these binaries, install the requirements listed in the [webpage of Prusti Assistant](https://marketplace.visualstudio.com/items?itemName=viper-admin.prusti-assistant). In addition, [some environment variables](https://github.com/viperproject/prusti-assistant/blob/e94b4a7aa204ebeae37ca742a0ddf08592c49430/src/diagnostics.ts#L384-L388) need to be set. (TODO: provide instructions.)
+To run these binaries, install the requirements listed in the [webpage of Prusti Assistant](https://marketplace.visualstudio.com/items?itemName=viper-admin.prusti-assistant). The `prusti-rustc` and `cargo-prusti` programs can be used as replacement of `rustc` and `cargo build`.
