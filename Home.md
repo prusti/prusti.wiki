@@ -1,6 +1,6 @@
 The [tutorial](tutorial) in this wiki presents the basics of Prusti and some of the supported specifications.
 
-[Prusti Assistant](https://marketplace.visualstudio.com/items?itemName=viper-admin.prusti-assistant) is a useful extension to quickly try Prusti in VS Code. Mind the few requirements listed on the webpage of the extension.
+[Prusti Assistant](https://marketplace.visualstudio.com/items?itemName=viper-admin.prusti-assistant) is a useful extension to quickly try Prusti in VS Code. Mind the few installation steps listed on the webpage of the extension.
 
 ## Prusti CLI
 
