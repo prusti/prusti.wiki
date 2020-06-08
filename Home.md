@@ -12,9 +12,12 @@ To try Prusti from the command line, we provide the following precompiled binari
 To use these binaries:
 1. Install the requirements listed in the [webpage of Prusti Assistant](https://marketplace.visualstudio.com/items?itemName=viper-admin.prusti-assistant).
 2. Extract the zip and mark all the programs as executable. On Linux: `chmod +x cargo-prusti prusti-rustc prusti-driver z3/z3`.
-3. Set the `Z3_EXE` and `VIPER_HOME` environment variables:
+3. Set the `RUST_TOOLCHAIN`, `Z3_EXE` and `VIPER_HOME` environment variables:
+    * `RUST_TOOLCHAIN` should contain `nightly-2018-06-27`.
     * `Z3_EXE` should contain the absolute path to the `z3/z3` (or `z3/z3.exe`) program.
-    * `VIPER_HOME` should contain the absolute path (ending with a `/`) to the `viper` folder.
+    * `VIPER_HOME` should contain the absolute path to the `viper` folder.
+
+    Note that using `~` in the `Z3_EXE` or `VIPER_HOME` will not work. You need to write the full path (`/home/...`).
 
 `prusti-rustc` and `cargo-prusti` can be used similarly to `rustc` and `cargo check`.
 
