@@ -17,7 +17,7 @@ To use these binaries:
     * `Z3_EXE` should contain the absolute path to the `z3/z3` (or `z3/z3.exe`) program.
     * `VIPER_HOME` should contain the absolute path to the `viper` folder.
 
-    Note that using `~` in the `Z3_EXE` or `VIPER_HOME` will not work. You need to write the full path (`/home/...`).
+    Note that using `~` in `Z3_EXE` or `VIPER_HOME` will not work. You need to write the full path (`/home/...`).
 
 `prusti-rustc` and `cargo-prusti` can be used similarly to `rustc` and `cargo check`.
 
