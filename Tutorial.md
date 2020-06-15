@@ -166,3 +166,56 @@ the function. This allows providing trusted wrappers over standard
 library functions.
 
 *Note:* the current specification parsing and error localisation mechanism is limited and not robust. We are working on improving it.
+
+## Loop invariants
+
+Loop invariants (starting from 15-06-2020) are evaluated **in the body, after the loop condition**. This way Prusti can verify loops in which the loop-condition has side effects.
+
+In general, given a loop 
+```rust
+#[invariant="I"]
+while { let g = { G }; g } {
+  // <-- position of the loop invariant evaluation
+  B
+}
+```
+Prusti checks the following:
+1. the first time that `let g = { G };` has been executed, if `g` is `true` then the loop invariant must hold;
+2. assuming that the loop invariant holds, after executing `B; let g = { G };`, if `g` is `true` then the loop invariant must hold as well;
+
+After the loop, Prusti knows that the program is in a state in which the loop condition evaluated to `false`. This can happen for two reasons:
+1. The loop body was never executed, because the first evaluation of the loop condition gave `false`. In this case, the loop invariant is never reached.
+2. The loop executed some loop iterations, then after executing `B` the evaluation of `{ let g = { G }; g }` gave `false`.
+
+As an example, consider the following program. The loop condition calls `test_and_increment`, and the call has side effects:
+```rust
+#[ensures="result == (old(*i) >= 0)"]
+#[ensures="*i == 1 + old(*i)"]
+fn test_and_increment(i: &mut usize) -> bool {
+    let old_i = *i;
+    *i += 1;
+    old_i >= 0
+}
+
+#[requires="*i > 0"]
+fn work(i: &mut usize) {
+    // ...
+}
+
+fn main() {
+    let mut i = 0;
+
+    #[invariant="i > 0"] // -----------------+
+    while test_and_increment(&mut i) { //    |
+        // <---------------------------------+ // The loop invariant is evaluated here
+        work(i);
+    }
+
+    assert!(i <= 0);
+}
+```
+We can assert `i <= 0` after the loop, because in the last evaluation of the loop condition `i >= 0` was `false`, and `i` was then incremented by one.
+
+Note the following:
+* It would be wrong to assert `i < 0` after the loop, because it is possible to have `i == 0`.
+* The loop invariant `i >= 0` is not strong enough to verify the program, since `work` requires `i > 0`. In fact, after the loop condition evaluated to `true`, `i` cannot be `0`.
