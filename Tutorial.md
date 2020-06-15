@@ -207,7 +207,7 @@ fn main() {
 
     #[invariant="i > 0"] // -----------------+
     while test_and_increment(&mut i) { //    |
-        // <---------------------------------+ // The loop invariant is evaluated here
+        // <---------------------------------+ The loop invariant is evaluated here
         work(i);
     }
 
