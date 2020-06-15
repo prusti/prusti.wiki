@@ -205,9 +205,9 @@ fn work(i: &mut usize) {
 fn main() {
     let mut i = 0;
 
-    #[invariant="i > 0"] // -----------------+
-    while test_and_increment(&mut i) { //    |
-        // <---------------------------------+ The loop invariant is evaluated here
+    #[invariant="i > 0"] // ----------------+
+    while test_and_increment(&mut i) { //   |
+        // <--------------------------------+ The loop invariant is evaluated here
         work(i);
     }
 
