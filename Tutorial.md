@@ -174,18 +174,18 @@ Loop invariants (starting from 15-06-2020) are evaluated **in the body, after th
 In general, given a loop 
 ```rust
 #[invariant="I"]
-while { let g = { G }; g } {
+while { G; g } {
   // <-- position of the loop invariant evaluation
   B
 }
 ```
 Prusti checks the following:
-1. the first time that `let g = { G };` has been executed, if `g` is `true` then the loop invariant must hold;
-2. assuming that the loop invariant holds, after executing `B; let g = { G };`, if `g` is `true` then the loop invariant must hold as well;
+1. the first time that `G` has been executed, if `g` is `true` then the loop invariant must hold;
+2. assuming that the loop invariant holds, after executing `B; G`, if `g` is `true` then the loop invariant must hold as well;
 
 After the loop, Prusti knows that the program is in a state in which the loop condition evaluated to `false`. This can happen for two reasons:
 1. The loop body was never executed, because the first evaluation of the loop condition gave `false`. In this case, the loop invariant is never reached.
-2. The loop executed some loop iterations, then after executing `B` the evaluation of `{ let g = { G }; g }` gave `false`.
+2. The loop executed some loop iterations, then after executing `B` the evaluation of `{ G; g }` gave `false`.
 
 As an example, consider the following program. The loop condition calls `test_and_increment`, and the call has side effects:
 ```rust
