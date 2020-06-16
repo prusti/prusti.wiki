@@ -184,7 +184,7 @@ Prusti checks the following:
 2. assuming that the loop invariant holds, after executing `B; G`, if `g` is `true` then the loop invariant must hold as well;
 
 After the loop, Prusti knows that the program is in a state in which the loop condition evaluated to `false`. This can happen for two reasons:
-1. The loop body was never executed, because the first evaluation of the loop condition gave `false`. In this case, the loop invariant is never reached.
+1. The loop body has never been executed, because the first evaluation of the loop condition gave `false`. In this case, the loop invariant is never reached.
 2. The loop executed some loop iterations, then after executing `B` the evaluation of `{ G; g }` gave `false`.
 
 As an example, consider the following program. The loop condition calls `test_and_increment`, and the call has side effects:
@@ -216,6 +216,4 @@ fn main() {
 ```
 We can assert `i <= 0` after the loop, because in the last evaluation of the loop condition `i >= 0` was `false`, and `i` was then incremented by one.
 
-Note the following:
-* It would be wrong to assert `i < 0` after the loop, because it is possible to have `i == 0`.
-* The loop invariant `i >= 0` is not strong enough to verify the program, since `work` requires `i > 0`. In fact, after the loop condition evaluated to `true`, `i` cannot be `0`.
+Note that it would be wrong to assert `i < 0` after the loop, because it is possible to have `i == 0`. Note also that the loop invariant `i >= 0` is not strong enough to verify the program, since `work` requires `i > 0`. In fact, after `test_and_increment` returns `true`, `i` cannot be `0` because of the `+= 1`.
