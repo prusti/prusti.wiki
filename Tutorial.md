@@ -169,7 +169,13 @@ library functions.
 
 ## Loop invariants
 
-Loop invariants (starting from 15-06-2020) are evaluated **in the body, after the loop condition**. This way Prusti can verify loops in which the loop-condition has side effects.
+Loop invariants (starting from 15-06-2020) are evaluated **in the body, after the loop condition**. This enables Prusti to verify loops in which the loop-condition has side effects.
+
+| Feature                                                | Status                          |
+| ------------------------------------------------------ | ------------------------------- |
+| Loop conditions without side-effects                   | Supported :heavy_check_mark:    |
+| Loop conditions with side-effects                      | Work in progress :construction: |
+| Loops with `break`, `continue`, or `return` statements | Work in progress :construction: |
 
 In general, given a loop 
 ```rust
@@ -186,6 +192,8 @@ Prusti checks the following:
 After the loop, Prusti knows that the program is in a state in which the loop condition evaluated to `false`. This can happen for two reasons:
 1. The loop body has never been executed, because the first evaluation of the loop condition gave `false`. In this case, the loop invariant is never reached.
 2. The loop executed some loop iterations, then after executing `B` the evaluation of `{ G; g }` gave `false`.
+
+Finally, `break`, `continue` and `return` statements are allowed in the body of the loop, but not in the loop condition. The loop invariant is not enforced when exiting from a loop with a `break` or `return` statement.
 
 As an example, consider the following program. The loop condition calls `test_and_increment`, and the call has side effects:
 ```rust
