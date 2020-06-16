@@ -17,4 +17,7 @@ If your IDE plugin doesn't allow you to set environment variables, you can e.g. 
 
 ## IntelliJ Rust
 
-If you're using the [Rust Plugin for IntelliJ](https://intellij-rust.github.io), you may notice a lot of spurious errors in the code. This is because we're using a custom toolchain (set in the rust-toolchain file), which makes the plugin fail to load the [prelude definitions](https://doc.rust-lang.org/std/prelude/). There is a simple workaround/fix, though (taken from [this comment](https://github.com/intellij-rust/intellij-rust/issues/4930#issuecomment-632677777) on the GitHub issue): under Preferences > Languages & Frameworks > Rust, manually enter your standard library location to the appropriate toolchain's subfolder, something like "/Users/julian/.rustup/toolchains/nightly-2018-06-27-x86_64-apple-darwin/lib/rustlib/src/rust/src".
+If you're using the [Rust Plugin for IntelliJ](https://intellij-rust.github.io), you may notice a lot of spurious errors in the code. This is because we're using a custom toolchain (set in the rust-toolchain file), which makes the plugin fail to load the [prelude definitions](https://doc.rust-lang.org/std/prelude/). There is a simple workaround/fix, though (taken from [this comment](https://github.com/intellij-rust/intellij-rust/issues/4930#issuecomment-632677777) on the GitHub issue): under Preferences > Languages & Frameworks > Rust, manually enter your standard library location to the appropriate toolchain's subfolder, something like "/Users/julian/.rustup/toolchains/nightly-2018-06-27-x86_64-apple-darwin/lib/rustlib/src/rust/src":
+
+![intellij rust settings](images/intellij rust settings.png)
+
