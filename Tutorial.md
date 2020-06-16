@@ -169,7 +169,7 @@ library functions.
 
 ## Loop invariants
 
-Loop invariants (starting from 15-06-2020) are evaluated **in the body, after the loop condition**. This enables Prusti to verify loops in which the loop-condition has side effects.
+Loop invariants (starting from 15-06-2020) are evaluated **in the body, after the loop condition**. This enables Prusti to verify (soon) loops in which the loop-condition has side effects.
 
 | Feature                                                | Status                          |
 | ------------------------------------------------------ | ------------------------------- |
