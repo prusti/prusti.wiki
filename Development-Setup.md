@@ -1,5 +1,14 @@
 There are several ways to improve your development experience when working on Prusti.
 
+## Running tests
+
+Run `make test` to run all tests.
+
+### Filtering tests
+
+If you set environment variable `TESTNAME`, only the tests containing this string in its name are filtered.
+Run make `test-examples` to run those tests, e.g. `TESTNAME=tree make test-examples` runs only tests containing `tree` in its name.
+
 ## Warnings as Errors
 
 The project uses some rather strict code style settings, producing errors for unnecessary code like unused imports. While this is nice to have (especially since incremental builds can hide warnings that still apply), it's often obstructive while you're actively working on the codebase. You can tell the compiler to treat these linter errors as just warnings by providing a compiler flag, which in cargo you do via an environment variable: `RUSTFLAGS='--cap-lints warn'`.
