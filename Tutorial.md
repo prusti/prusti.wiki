@@ -167,6 +167,7 @@ library functions.
 
 *Note:* the current specification parsing and error localisation mechanism is limited and not robust. We are working on improving it.
 
+
 ## Loop invariants
 
 Loop invariants (starting from 15-06-2020) are evaluated **in the body, after the loop condition**. This enables Prusti to verify (soon) loops in which the loop-condition has side effects.
@@ -193,7 +194,7 @@ After the loop, Prusti knows that the program is in a state in which the loop co
 1. The loop body has never been executed, because the first evaluation of the loop condition gave `false`. In this case, the loop invariant is never reached.
 2. The loop executed some loop iterations, then after executing `B` the evaluation of `{ G; g }` gave `false`.
 
-Finally, `break`, `continue` and `return` statements are allowed in the body of the loop, but not in the loop condition. The loop invariant is not enforced when exiting from a loop with a `break` or `return` statement.
+Note that the loop invariant is not enforced when exiting from a loop with a `break` or `return` statement.
 
 As an example, consider the following program. The loop condition calls `test_and_increment`, and the call has side effects:
 ```rust
@@ -225,6 +226,7 @@ fn main() {
 We can assert `i <= 0` after the loop, because in the last evaluation of the loop condition `i >= 0` was `false`, and `i` was then incremented by one.
 
 Note that it would be wrong to assert `i < 0` after the loop, because it is possible to have `i == 0`. Note also that the loop invariant `i >= 0` is not strong enough to verify the program, since `work` requires `i > 0`. In fact, after `test_and_increment` returns `true`, `i` cannot be `0` because of the `+= 1`.
+
 
 ## Trait Contract Refinement
 
