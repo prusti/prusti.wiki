@@ -194,7 +194,7 @@ After the loop, Prusti knows that the program is in a state in which the loop co
 1. The loop body has never been executed, because the first evaluation of the loop condition gave `false`. In this case, the loop invariant is never reached.
 2. The loop executed some loop iterations, then after executing `B` the evaluation of `{ G; g }` gave `false`.
 
-Note that the loop invariant is not enforced when exiting from a loop with a `break` or `return` statement.
+Finally, the loop invariant is not enforced when exiting from a loop with a `break` or `return` statement.
 
 As an example, consider the following program. The loop condition calls `test_and_increment`, and the call has side effects:
 ```rust
