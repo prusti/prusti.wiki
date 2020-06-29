@@ -170,13 +170,14 @@ library functions.
 
 ## Loop invariants
 
-Loop invariants (starting from 15-06-2020) are evaluated **in the body, after the loop condition**. This enables Prusti to verify (soon) loops in which the loop-condition has side effects.
+Loop invariants (starting from 15-06-2020) are evaluated and enforced **in the body, after the loop condition**. This enables Prusti to verify loops in which the loop-condition has side effects.
 
-| Feature                                                | Status                          |
-| ------------------------------------------------------ | ------------------------------- |
-| Loop conditions without side-effects                   | Supported :heavy_check_mark:    |
-| Loop conditions with side-effects                      | Work in progress :construction: |
-| Loops with `break`, `continue`, or `return` statements | Work in progress :construction: |
+| Feature                                                | Status                               |
+| ------------------------------------------------------ | ------------------------------------ |
+| Loop conditions without side-effects                   | Supported :heavy_check_mark:         |
+| Loop conditions with side-effects                      | Supported :heavy_check_mark:         |
+| Loops with `break`, `continue`, or `return` statements | Supported :heavy_check_mark:         |
+| Loans that cross a loop boundary (e.g. loans defined outside the loop, expiring in the loop) | Not supported yet :construction:     |
 
 In general, given a loop 
 ```rust
