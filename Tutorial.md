@@ -168,9 +168,9 @@ library functions.
 *Note:* the current specification parsing and error localisation mechanism is limited and not robust. We are working on improving it.
 
 
-## Loop invariants
+## Loop body invariants
 
-Loop invariants (starting from 15-06-2020) are evaluated and enforced **in the body, after the loop condition**. This enables Prusti to verify loops in which the loop-condition has side effects.
+To verify loops, including loops in which the loop-condition has side effects, Prusti allows to specify the *invariant of the loop body* using the `body_invariant!(..);` statement.
 
 | Feature                                                | Status                               |
 | ------------------------------------------------------ | ------------------------------------ |
@@ -181,21 +181,20 @@ Loop invariants (starting from 15-06-2020) are evaluated and enforced **in the b
 
 In general, given a loop 
 ```rust
-#[invariant="I"]
 while { G; g } {
-  // <-- position of the loop invariant evaluation
+  body_invariant!(I)
   B
 }
 ```
 Prusti checks the following:
-1. the first time that `G` has been executed, if `g` is `true` then the loop invariant must hold;
-2. assuming that the loop invariant holds, after executing `B; G`, if `g` is `true` then the loop invariant must hold as well;
+1. the first time that `G` has been executed, if `g` is `true` then the property `I` must hold;
+2. assuming that the property `I` holds, after executing `B; G`, if `g` is `true` then `I` must hold (again);
 
 After the loop, Prusti knows that the program is in a state in which the loop condition evaluated to `false`. This can happen for two reasons:
-1. The loop body has never been executed, because the first evaluation of the loop condition gave `false`. In this case, the loop invariant is never reached.
-2. The loop executed some loop iterations, then after executing `B` the evaluation of `{ G; g }` gave `false`.
+1. The loop body has never been executed, because the first evaluation of the loop condition gave `false`. In this case, the invariant in the loop body is never reached.
+2. The loop executed at least one iteration, then after executing `B` the evaluation of `{ G; g }` gave `false`.
 
-Finally, the loop invariant is not enforced when exiting from a loop with a `break` or `return` statement.
+Finally, the loop body invariant is not enforced when exiting from a loop with a `break` or `return` statement.
 
 As an example, consider the following program. The loop condition calls `test_and_increment`, and the call has side effects:
 ```rust
@@ -215,9 +214,8 @@ fn work(i: &mut usize) {
 fn main() {
     let mut i = 0;
 
-    #[invariant="i > 0"] // ----------------+
-    while test_and_increment(&mut i) { //   |
-        // <--------------------------------+ The loop invariant is evaluated here
+    while test_and_increment(&mut i) {
+        body_invariant!(i > 0);
         work(i);
     }
 
@@ -226,7 +224,7 @@ fn main() {
 ```
 We can assert `i <= 0` after the loop, because in the last evaluation of the loop condition `i >= 0` was `false`, and `i` was then incremented by one.
 
-Note that it would be wrong to assert `i < 0` after the loop, because it is possible to have `i == 0`. Note also that the loop invariant `i >= 0` is not strong enough to verify the program, since `work` requires `i > 0`. In fact, after `test_and_increment` returns `true`, `i` cannot be `0` because of the `+= 1`.
+Note that it would be wrong to assert `i < 0` after the loop, because it is possible to have `i == 0`. Note also that the loop body invariant `i >= 0` is not strong enough to verify the program, since `work` requires `i > 0`. In fact, after `test_and_increment` returns `true`, `i` cannot be `0` because of the `+= 1`.
 
 
 ## Trait Contract Refinement
