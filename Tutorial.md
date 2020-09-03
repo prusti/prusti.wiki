@@ -182,7 +182,7 @@ To verify loops, including loops in which the loop-condition has side effects, P
 In general, given a loop 
 ```rust
 while { G; g } {
-  body_invariant!(I)
+  body_invariant!(I);
   B
 }
 ```
