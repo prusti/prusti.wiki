@@ -1,3 +1,5 @@
+> :warning: **WARNING**: this document is outdated. Please refer to the [user guide](https://viperproject.github.io/prusti-dev/user-guide/).
+
 This tutorial presents the basics of Prusti and some of the supported specifications.
 
 # Basic usage
