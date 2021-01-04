@@ -1,3 +1,5 @@
+> :warning: **WARNING**: this document is outdated. Please refer to the [developer guide](https://viperproject.github.io/prusti-dev/dev-guide/).
+
 There are several ways to improve your development experience when working on Prusti.
 
 ## Running tests
